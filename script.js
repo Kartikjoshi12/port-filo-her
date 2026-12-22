@@ -208,12 +208,16 @@ function openPetPopup(pet) {
 }
 
 if (gora) {
-  gora.addEventListener("dblclick", () => openPetPopup("gora"));
-  gora.addEventListener("click", () => openPetPopup("gora"));
+  gora.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    openPetPopup("gora");
+  });
 }
 if (squirrel) {
-  squirrel.addEventListener("dblclick", () => openPetPopup("gillu"));
-  squirrel.addEventListener("click", () => openPetPopup("gillu"));
+  squirrel.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    openPetPopup("gillu");
+  });
 }
 if (petModalClose) {
   petModalClose.addEventListener("click", () => { petModal.hidden = true; });
