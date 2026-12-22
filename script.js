@@ -9,6 +9,7 @@ window.openPetPopup = function (pet) {
   if (!modal) return;
 
   window._activePet = pet;
+  window._petOpenedAt = Date.now();
   const quotes = {
     gora: [
       "Gora loves fresh carrots and afternoon naps in the sun.",
@@ -271,7 +272,10 @@ if (petModalClose) {
   petModalClose.addEventListener("click", closePetPopup);
 }
 if (petModal) {
-  petModal.addEventListener("click", (e) => { if (e.target === petModal) closePetPopup(); });
+  petModal.addEventListener("click", (e) => {
+    if (Date.now() - (window._petOpenedAt || 0) < 350) return;
+    if (e.target === petModal) closePetPopup();
+  });
 }
 if (openFeedBtn && petFeedMenu) {
   openFeedBtn.addEventListener("click", () => {
