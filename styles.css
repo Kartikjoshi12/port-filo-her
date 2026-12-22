@@ -57,6 +57,50 @@ body {
   #customCursor { display: block; }
 }
 
+/* Soft Floating Clouds Above Nav */
+.sky-clouds {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.cloud {
+  position: absolute;
+  top: 4px;
+  filter: drop-shadow(0 4px 10px rgba(28, 27, 25, 0.04));
+  will-change: transform;
+}
+
+.cloud-1 {
+  width: 130px;
+  left: 6%;
+  animation: cloudDrift 28s ease-in-out infinite alternate;
+}
+
+.cloud-2 {
+  width: 105px;
+  left: 44%;
+  top: 2px;
+  animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
+}
+
+.cloud-3 {
+  width: 95px;
+  right: 8%;
+  top: 6px;
+  animation: cloudDrift 24s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-18px) translateY(0px); }
+  100% { transform: translateX(22px) translateY(3px); }
+}
+
 /* Header */
 .site-header {
   max-width: 1120px;
