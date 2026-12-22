@@ -200,30 +200,39 @@ function openPetPopup(pet) {
   const list = petQuotes[pet];
   const quote = list[Math.floor(Math.random() * list.length)];
   petAvatar.textContent = pet === "gora" ? "🐇" : "🐿️";
-  petModalTitle.textContent = pet === "gora" ? "Hi! My name is Gora." : "Hi! My name is Gillu.";
+  petModalTitle.textContent = pet === "gora" ? "Hello! My name is Gora." : "Hello! My name is Gillu.";
   petModalQuote.textContent = quote;
   petFeedMenu.hidden = true;
   petFeedStatus.textContent = "";
   petModal.hidden = false;
+  petModal.style.display = "flex";
+}
+
+function closePetPopup() {
+  if (!petModal) return;
+  petModal.hidden = true;
+  petModal.style.display = "none";
 }
 
 if (gora) {
   gora.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
     e.stopPropagation();
     openPetPopup("gora");
   });
 }
 if (squirrel) {
   squirrel.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
     e.stopPropagation();
     openPetPopup("gillu");
   });
 }
 if (petModalClose) {
-  petModalClose.addEventListener("click", () => { petModal.hidden = true; });
+  petModalClose.addEventListener("click", closePetPopup);
 }
 if (petModal) {
-  petModal.addEventListener("click", (e) => { if (e.target === petModal) petModal.hidden = true; });
+  petModal.addEventListener("click", (e) => { if (e.target === petModal) closePetPopup(); });
 }
 if (openFeedBtn && petFeedMenu) {
   openFeedBtn.addEventListener("click", () => {

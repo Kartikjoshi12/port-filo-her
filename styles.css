@@ -85,27 +85,27 @@ body {
 
 .cloud-1 {
   width: 130px;
-  left: 6%;
-  animation: cloudDrift 28s ease-in-out infinite alternate;
+  left: 0;
+  animation: cloudDrift 22s linear infinite;
 }
 
 .cloud-2 {
   width: 105px;
-  left: 44%;
+  left: 0;
   top: 2px;
-  animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
+  animation: cloudDrift 30s linear infinite -10s;
 }
 
 .cloud-3 {
   width: 95px;
-  right: 8%;
+  left: 0;
   top: 6px;
-  animation: cloudDrift 24s ease-in-out infinite alternate;
+  animation: cloudDrift 26s linear infinite -18s;
 }
 
 @keyframes cloudDrift {
-  0% { transform: translateX(-18px) translateY(0px); }
-  100% { transform: translateX(22px) translateY(3px); }
+  0% { transform: translateX(-140px); }
+  100% { transform: translateX(calc(100vw + 140px)); }
 }
 
 /* Header */
