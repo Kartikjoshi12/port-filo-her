@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ritika (Dino) — A Quiet Ghibli Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="sakuraCanvas" aria-hidden="true"></canvas>
+  <div id="customCursor" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <span class="brand-mark">FOR RITIKA · DINO</span>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#story" class="nav-link">01. Story</a>
+      <a href="#loves" class="nav-link">02. Little Things</a>
+      <a href="#moments" class="nav-link">03. Moments</a>
+      <a href="#note" class="nav-link">04. Note</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: Pure Ivory & Hand-Drawn Ink Background -->
+    <section class="hero" id="top">
+      <div class="bg-layer hero-bg" data-speed="0.18" aria-hidden="true"></div>
+      <div class="vertical-margin" aria-hidden="true">FOR RITIKA · DINO · RITU</div>
+
+      <div class="hero-inner">
+        <p class="mono-label mask-reveal"><span>PART ONE · A QUIET GHIBLI CORNER</span></p>
+        <h1 class="hero-title mask-reveal">
+          <span>Meet <em class="italic-accent">Ritika</em> —</span>
+        </h1>
+        <h2 class="hero-subline mask-reveal">
+          <span>my favorite Dino, full of quiet magic.</span>
+        </h2>
+        <p class="hero-desc fade-up">
+          Not a resume. Just a calm, sunlit corner made for Ritu—celebrating her gentle
+          heart, her love for animals and Gora, and the Studio Ghibli kind of warmth she brings
+          into everyone’s life.
+        </p>
+        <div class="hero-actions fade-up">
+          <a href="#story" class="btn-magnetic">Step inside →</a>
+          <button type="button" class="btn-link" id="surpriseBtn">Tap for a quiet note</button>
+        </div>
+        <div class="surprise-toast" id="surpriseToast" hidden>
+          <p id="surpriseText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Her Story -->
+    <section class="section story-section" id="story">
+      <div class="bg-layer story-bg" data-speed="0.14" aria-hidden="true"></div>
+      <div class="section-inner">
+        <div class="section-head mask-reveal">
+          <span class="mono-label">01 / WHO SHE IS</span>
+          <h2>Quietly unforgettable.</h2>
+        </div>
+        <div class="editorial-columns fade-up">
+          <p class="lead-quote">
+            “She’s the kind of person who puts everyone else first—quiet, shy, and
+            endlessly caring, with a heart straight out of a Studio Ghibli film.”
+          </p>
+          <p class="body-copy">
+            Whether she’s looking after her rabbit Gora, noticing a stray animal on the
+            street, or quietly making sure everyone around her is okay, Ritu has a rare
+            gentleness that makes the world feel softer just by being in it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: The Little Things -->
+    <section class="section loves-section" id="loves">
+      <div class="section-inner">
+        <div class="section-head mask-reveal">
+          <span class="mono-label">02 / THE LITTLE THINGS</span>
+          <h2>Small joys &amp; daily rituals.</h2>
+        </div>
+
+        <div class="editorial-list">
+          <article class="editorial-row fade-up">
+            <span class="row-num">01</span>
+            <div>
+              <h3>Gora &amp; All Little Animals</h3>
+              <p>Her soft spot for every creature—especially her rabbit, Gora, who has her whole heart.</p>
+            </div>
+          </article>
+          <article class="editorial-row fade-up">
+            <span class="row-num">02</span>
+            <div>
+              <h3>Studio Ghibli Worlds</h3>
+              <p>Cozy skies, quiet magic, and stories that feel just like her—gentle, warm, and unforgettable.</p>
+            </div>
+          </article>
+          <article class="editorial-row fade-up">
+            <span class="row-num">03</span>
+            <div>
+              <h3>Putting Others First</h3>
+              <p>Always thinking of everyone else’s comfort before her own, without ever asking for credit.</p>
+            </div>
+          </article>
+          <article class="editorial-row fade-up">
+            <span class="row-num">04</span>
+            <div>
+              <h3>Her Sweet, Shy Smile</h3>
+              <p>Quiet at first, yet the warmest presence in the room once you’re lucky enough to know her.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Moments -->
+    <section class="section moments-section" id="moments">
+      <div class="bg-layer moments-bg" data-speed="0.12" aria-hidden="true"></div>
+      <div class="section-inner">
+        <div class="section-head mask-reveal">
+          <span class="mono-label">03 / FAVORITE MOMENTS</span>
+          <h2>Days worth framing.</h2>
+        </div>
+        <div class="moments-list">
+          <button class="moment-line fade-up" data-title="A Random Tuesday" data-caption="The kind of afternoon where nothing big happened, yet it’s one of my favorite memories.">
+            <span class="moment-title">A Random Tuesday</span>
+            <span class="moment-arrow">Read memory →</span>
+          </button>
+          <button class="moment-line fade-up" data-title="Golden Hour Walk" data-caption="Walking until the streetlights came on, talking about everything and nothing.">
+            <span class="moment-title">Golden Hour Walk</span>
+            <span class="moment-arrow">Read memory →</span>
+          </button>
+          <button class="moment-line fade-up" data-title="Coffee &amp; Laughter" data-caption="Still not sure what was so funny, just glad we caught it.">
+            <span class="moment-title">Coffee &amp; Laughter</span>
+            <span class="moment-arrow">Read memory →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Note & Neon Guestbook -->
+    <section class="section note-section" id="note">
+      <div class="section-inner">
+        <div class="thanks-spread fade-up">
+          <span class="mono-label">04 / A NOTE FOR YOU</span>
+          <h2 class="thanks-big">T H A N K S</h2>
+          <p class="thanks-sub">Just in case you forgot today, Dino—you are deeply, effortlessly appreciated.</p>
+          <p class="thanks-sign">— Always cheering for you</p>
+
+          <div class="secret-unlock" id="secretBox">
+            <input type="text" id="secretInput" placeholder="Type 'dino' to unlock a secret note..." autocomplete="off" />
+            <p class="secret-revealed" id="secretRevealed" hidden>
+              “No matter how shy you feel or how much you put everyone else first, you deserve all the warmth you give to the world, Ritu.”
+            </p>
+          </div>
+        </div>
+
+        <div class="guestbook-wrap fade-up" id="guestbook">
+          <span class="mono-label">LEAVE A LITTLE NOTE</span>
+          <form class="guestbook-form" id="noteForm">
+            <input type="text" id="noteAuthor" placeholder="Your name" maxlength="60" required />
+            <textarea id="noteMessage" rows="2" placeholder="Write a kind note..." maxlength="400" required></textarea>
+            <button type="submit" class="btn-magnetic">Pin Note →</button>
+          </form>
+          <div class="notes-wall" id="notesWall" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with care · <a href="#top">Back to top ↑</a></p>
+  </footer>
+
+  <!-- Floating Cozy Vinyl Mood Toggle -->
+  <button class="vinyl-widget" id="vinylToggle" aria-label="Toggle cozy ambient sound">
+    <span class="vinyl-disc" id="vinylDisc"></span>
+    <span class="vinyl-label">LO-FI</span>
+  </button>
+
+  <!-- Memory Modal -->
+  <div class="modal-backdrop" id="memoryModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close memory">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

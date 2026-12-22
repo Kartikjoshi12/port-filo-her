@@ -1,0 +1,263 @@
+// Editorial Scroll Choreography (GSAP + ScrollTrigger)
+if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 1. Masked text reveal on hero
+  gsap.from(".hero .mask-reveal > span", {
+    yPercent: 110,
+    duration: 0.9,
+    stagger: 0.12,
+    ease: "power3.out",
+  });
+
+  // 2. Scroll-linked parallax on background illustration layers
+  gsap.utils.toArray(".bg-layer").forEach((layer) => {
+    const speed = parseFloat(layer.dataset.speed || "0.15");
+    gsap.to(layer, {
+      yPercent: speed * 100,
+      ease: "none",
+      scrollTrigger: {
+        trigger: layer.parentElement,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+  });
+
+  // 3. Clean fade-up reveals
+  gsap.utils.toArray(".fade-up").forEach((el) => {
+    gsap.from(el, {
+      y: 22,
+      opacity: 0,
+      duration: 0.75,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: el,
+        start: "top 88%",
+        once: true,
+      },
+    });
+  });
+
+  // 4. Magnetic button micro-interaction
+  document.querySelectorAll(".btn-magnetic").forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+      gsap.to(btn, { x, y, duration: 0.25, ease: "power2.out" });
+    });
+    btn.addEventListener("pointerleave", () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.35, ease: "elastic.out(1, 0.5)" });
+    });
+  });
+}
+
+// Kigo-inspired Custom Frosted Cursor
+const cursor = document.getElementById("customCursor");
+if (cursor && window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener("pointermove", (e) => {
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+  });
+}
+
+// Kigo-inspired Drifting Sakura Petals Canvas
+const canvas = document.getElementById("sakuraCanvas");
+if (canvas) {
+  const ctx = canvas.getContext("2d");
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
+  window.addEventListener("resize", () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const petals = Array.from({ length: 18 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 3 + Math.random() * 4,
+    vx: -0.4 + Math.random() * 0.8,
+    vy: 0.5 + Math.random() * 0.9,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.03,
+  }));
+
+  function drawPetals() {
+    ctx.clearRect(0, 0, w, h);
+    petals.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+      if (p.x > w + 10) p.x = -10;
+      if (p.x < -10) p.x = w + 10;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = "rgba(219, 91, 127, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+    requestAnimationFrame(drawPetals);
+  }
+  drawPetals();
+}
+
+// Memory Modal
+const modal = document.getElementById("memoryModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalCaption = document.getElementById("modalCaption");
+const modalClose = document.getElementById("modalClose");
+
+document.querySelectorAll(".moment-line").forEach((line) => {
+  line.addEventListener("click", () => {
+    modalTitle.textContent = line.dataset.title || "Memory";
+    modalCaption.textContent = line.dataset.caption || "";
+    modal.hidden = false;
+  });
+});
+
+if (modalClose) {
+  modalClose.addEventListener("click", () => {
+    modal.hidden = true;
+  });
+}
+
+if (modal) {
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.hidden = true;
+  });
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && modal && !modal.hidden) {
+    modal.hidden = true;
+  }
+});
+
+// Quiet Note Surprise
+const compliments = [
+  "You’re my favorite Dino, Ritu—never forget how special you are.",
+  "Even Gora knows you have the kindest heart in the world.",
+  "You’re shy, gentle, and literally straight out of a Studio Ghibli movie.",
+  "You always put everyone else first—this little corner is just for you.",
+  "The world is softer and brighter with you in it, Ritika."
+];
+
+const surpriseBtn = document.getElementById("surpriseBtn");
+const surpriseToast = document.getElementById("surpriseToast");
+const surpriseText = document.getElementById("surpriseText");
+
+if (surpriseBtn && surpriseToast && surpriseText) {
+  surpriseBtn.addEventListener("click", () => {
+    surpriseText.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+    surpriseToast.hidden = false;
+    if (typeof gsap !== "undefined") {
+      gsap.fromTo(surpriseToast, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" });
+    }
+  });
+}
+
+// Secret Note Unlock ('dino' or 'ritu' or 'gora')
+const secretInput = document.getElementById("secretInput");
+const secretRevealed = document.getElementById("secretRevealed");
+if (secretInput && secretRevealed) {
+  secretInput.addEventListener("input", (e) => {
+    const val = e.target.value.trim().toLowerCase();
+    if (val === "dino" || val === "ritu" || val === "gora") {
+      secretRevealed.hidden = false;
+      secretInput.style.borderColor = "#D62828";
+    }
+  });
+}
+const vinylToggle = document.getElementById("vinylToggle");
+let audioCtx = null;
+let oscNodes = [];
+let isPlaying = false;
+
+if (vinylToggle) {
+  vinylToggle.addEventListener("click", () => {
+    if (!isPlaying) {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const freqs = [261.63, 329.63, 392.0, 493.88];
+      oscNodes = freqs.map((f) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        gain.gain.value = 0.025;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        return { osc, gain };
+      });
+      isPlaying = true;
+      vinylToggle.classList.add("is-playing");
+    } else {
+      oscNodes.forEach(({ osc }) => osc.stop());
+      oscNodes = [];
+      isPlaying = false;
+      vinylToggle.classList.remove("is-playing");
+    }
+  });
+}
+
+// Neon-backed Guestbook
+const noteForm = document.getElementById("noteForm");
+const notesWall = document.getElementById("notesWall");
+
+async function loadNotes() {
+  if (!notesWall) return;
+  try {
+    const res = await fetch("/api/notes");
+    if (!res.ok) return;
+    const data = await res.json();
+    notesWall.innerHTML = "";
+    (data.notes || []).forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "wall-note";
+      const authorEl = document.createElement("div");
+      authorEl.className = "wall-note-author";
+      authorEl.textContent = item.author;
+      const msgEl = document.createElement("p");
+      msgEl.textContent = item.message;
+      div.appendChild(authorEl);
+      div.appendChild(msgEl);
+      notesWall.appendChild(div);
+    });
+  } catch {
+    // Offline or local static preview
+  }
+}
+
+if (noteForm) {
+  noteForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const authorInput = document.getElementById("noteAuthor");
+    const messageInput = document.getElementById("noteMessage");
+    const author = authorInput.value.trim();
+    const message = messageInput.value.trim();
+    if (!author || !message) return;
+
+    try {
+      const res = await fetch("/api/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ author, message }),
+      });
+      if (res.ok) {
+        authorInput.value = "";
+        messageInput.value = "";
+        await loadNotes();
+      }
+    } catch {
+      // Ignore if API unavailable
+    }
+  });
+  loadNotes();
+}
