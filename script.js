@@ -162,6 +162,84 @@ if (typeof gsap !== "undefined") {
     });
   });
 }
+
+// Gora & Gillu Interactive Popup (Tap / Double-tap)
+const petModal = document.getElementById("petModal");
+const petModalClose = document.getElementById("petModalClose");
+const petAvatar = document.getElementById("petAvatar");
+const petModalTitle = document.getElementById("petModalTitle");
+const petModalQuote = document.getElementById("petModalQuote");
+const openFeedBtn = document.getElementById("openFeedBtn");
+const petFeedMenu = document.getElementById("petFeedMenu");
+const petFeedStatus = document.getElementById("petFeedStatus");
+
+const petQuotes = {
+  gora: [
+    "Gora loves fresh carrots and afternoon naps in the sun.",
+    "Gora says Ritika has the gentlest hands in the world.",
+    "Fluffy white fur, brown ears, and a very happy wiggle.",
+    "Gora’s favorite thing? Watching Studio Ghibli movies with Dino.",
+    "Hop, hop, hop—just checking in to make sure you smiled today!",
+    "Gora thinks you deserve an extra cup of warmth today."
+  ],
+  gillu: [
+    "Gillu is tiny, speedy, and always looking for crunchy acorns.",
+    "Gillu says hello to Ritu from the treetops!",
+    "Fluffy tail, bright eyes, and endless curiosity.",
+    "Gillu’s favorite snack is a sweet strawberry or sunflower seed.",
+    "Scurrying by to remind you how kind and caring you are!",
+    "Gillu & Gora are officially Ritika’s biggest fans."
+  ]
+};
+
+let activePet = "gora";
+
+function openPetPopup(pet) {
+  if (!petModal) return;
+  activePet = pet;
+  const list = petQuotes[pet];
+  const quote = list[Math.floor(Math.random() * list.length)];
+  petAvatar.textContent = pet === "gora" ? "🐇" : "🐿️";
+  petModalTitle.textContent = pet === "gora" ? "Hi! My name is Gora." : "Hi! My name is Gillu.";
+  petModalQuote.textContent = quote;
+  petFeedMenu.hidden = true;
+  petFeedStatus.textContent = "";
+  petModal.hidden = false;
+}
+
+if (gora) {
+  gora.addEventListener("dblclick", () => openPetPopup("gora"));
+  gora.addEventListener("click", () => openPetPopup("gora"));
+}
+if (squirrel) {
+  squirrel.addEventListener("dblclick", () => openPetPopup("gillu"));
+  squirrel.addEventListener("click", () => openPetPopup("gillu"));
+}
+if (petModalClose) {
+  petModalClose.addEventListener("click", () => { petModal.hidden = true; });
+}
+if (petModal) {
+  petModal.addEventListener("click", (e) => { if (e.target === petModal) petModal.hidden = true; });
+}
+if (openFeedBtn && petFeedMenu) {
+  openFeedBtn.addEventListener("click", () => {
+    petFeedMenu.hidden = !petFeedMenu.hidden;
+  });
+}
+document.querySelectorAll(".feed-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const food = chip.dataset.food || "🥕 Carrot";
+    const name = activePet === "gora" ? "Gora" : "Gillu";
+    petFeedStatus.textContent = `${name} is happily eating ${food}!`;
+    if (typeof gsap !== "undefined" && petAvatar) {
+      gsap.fromTo(
+        petAvatar,
+        { scaleY: 1, rotate: 0 },
+        { scaleY: 0.82, rotate: activePet === "gora" ? -8 : 8, duration: 0.14, yoyo: true, repeat: 5, ease: "sine.inOut" }
+      );
+    }
+  });
+});
 const cursor = document.getElementById("customCursor");
 if (cursor && window.matchMedia("(pointer: fine)").matches) {
   window.addEventListener("pointermove", (e) => {

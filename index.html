@@ -253,6 +253,27 @@
     </div>
   </div>
 
+  <!-- Gora & Gillu Interactive Popup -->
+  <div class="modal-backdrop" id="petModal" hidden>
+    <div class="modal-card pet-modal-card" role="dialog" aria-modal="true" aria-labelledby="petModalTitle">
+      <button class="modal-close" id="petModalClose" aria-label="Close pet popup">&times;</button>
+      <div class="pet-avatar" id="petAvatar">🐇</div>
+      <h3 id="petModalTitle">Hi! My name is Gora.</h3>
+      <p id="petModalQuote"></p>
+      <div class="pet-actions">
+        <button type="button" class="btn-magnetic" id="openFeedBtn">Feed 🥕</button>
+      </div>
+      <div class="pet-feed-menu" id="petFeedMenu" hidden>
+        <button type="button" class="feed-chip" data-food="🥕 Carrot">🥕 Carrot</button>
+        <button type="button" class="feed-chip" data-food="🥬 Spinach">🥬 Spinach</button>
+        <button type="button" class="feed-chip" data-food="🍓 Strawberry">🍓 Strawberry</button>
+        <button type="button" class="feed-chip" data-food="🌰 Acorn">🌰 Acorn</button>
+        <button type="button" class="feed-chip" data-food="🌻 Seeds">🌻 Seeds</button>
+      </div>
+      <p class="pet-feed-status" id="petFeedStatus"></p>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>

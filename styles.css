@@ -638,6 +638,53 @@ body {
   color: var(--ink-muted);
 }
 
+/* Pet Popup */
+.pet-avatar {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.pet-actions {
+  margin-top: 18px;
+}
+
+.pet-feed-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pet-feed-menu[hidden] {
+  display: none;
+}
+
+.feed-chip {
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.feed-chip:hover {
+  background: #F3E5DF;
+  transform: translateY(-1px);
+}
+
+.pet-feed-status {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  min-height: 1.2em;
+}
+
 @media (max-width: 860px) {
   .vertical-margin { display: none; }
   .editorial-columns, .editorial-list {
