@@ -518,5 +518,67 @@ body {
   .vertical-margin { display: none; }
   .editorial-columns, .editorial-list {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 16px 12px;
+    text-align: center;
+  }
+
+  .nav-links {
+    gap: 10px;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .nav-link {
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .thanks-big {
+    font-size: 2.2rem;
+    letter-spacing: 0.16em;
+  }
+
+  #secretInput {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px 14px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    margin-top: 18px;
+    font-size: 0.86rem;
+  }
+
+  .hero {
+    min-height: 72vh;
+    padding: 32px 0 64px;
+  }
+
+  .hero-bg {
+    background-position: center bottom;
+    opacity: 0.35;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .vinyl-widget {
+    bottom: 16px;
+    right: 16px;
+    padding: 6px 12px 6px 8px;
   }
 }
