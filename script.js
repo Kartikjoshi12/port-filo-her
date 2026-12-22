@@ -54,7 +54,28 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   });
 }
 
-// Kigo-inspired Custom Frosted Cursor
+// Hopping Gora Rabbit
+const gora = document.getElementById("goraRabbit");
+if (gora && typeof gsap !== "undefined") {
+  // Gentle continuous hop across the bottom
+  const hopLoop = gsap.timeline({ repeat: -1, yoyo: true });
+  hopLoop
+    .to(gora, { x: 60, y: -14, duration: 0.45, ease: "power1.out" })
+    .to(gora, { x: 110, y: 0, duration: 0.4, ease: "bounce.out" })
+    .to(gora, { x: 110, duration: 1.2 })
+    .to(gora, { x: 50, y: -12, duration: 0.45, ease: "power1.out" })
+    .to(gora, { x: 0, y: 0, duration: 0.4, ease: "bounce.out" })
+    .to(gora, { x: 0, duration: 1.4 });
+
+  // Joyful jump + show "Gora 🐇" on hover or tap
+  const greetGora = () => {
+    gora.classList.add("is-active");
+    gsap.fromTo(gora, { y: 0, scale: 1 }, { y: -22, scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" });
+    setTimeout(() => gora.classList.remove("is-active"), 1800);
+  };
+  gora.addEventListener("pointerenter", greetGora);
+  gora.addEventListener("click", greetGora);
+}
 const cursor = document.getElementById("customCursor");
 if (cursor && window.matchMedia("(pointer: fine)").matches) {
   window.addEventListener("pointermove", (e) => {
