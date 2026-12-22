@@ -179,7 +179,7 @@
 
   <!-- Hopping Gora Rabbit -->
   <button class="gora-rabbit" id="goraRabbit" aria-label="Gora the rabbit" title="Tap Gora!">
-    <span class="gora-tag">Gora 🐇</span>
+    <span class="gora-tag" id="goraTag">Hi! My name is Gora.</span>
     <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="26" cy="17" rx="5" ry="13" transform="rotate(-12 26 17)" fill="#A66E4E" stroke="#1C1B19" stroke-width="2"/>
       <ellipse cx="36" cy="16" rx="5" ry="13" transform="rotate(8 36 16)" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2"/>
@@ -198,7 +198,7 @@
 
   <!-- Scurrying Gillu Squirrel -->
   <button class="squirrel-buddy" id="squirrelBuddy" aria-label="Gillu the squirrel" title="Tap Gillu!">
-    <span class="gora-tag">Gillu 🐿️</span>
+    <span class="gora-tag" id="gilluTag">Hi! My name is Gillu.</span>
     <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Fluffy curved tail -->
       <path d="M44 46C55 44 58 26 48 20C42 17 38 24 41 31C43 36 40 42 36 44Z" fill="#C47D4E" stroke="#1C1B19" stroke-width="2"/>
@@ -217,6 +217,13 @@
       <ellipse cx="35" cy="53" rx="3.5" ry="2" fill="#D49464" stroke="#1C1B19" stroke-width="1.8"/>
     </svg>
   </button>
+
+  <!-- Mobile-Friendly Treat Tray -->
+  <div class="treat-tray" aria-label="Feed Gora and Gillu">
+    <button type="button" class="treat-btn" data-treat="🥕" data-msg="Yum! Carrot!">🥕</button>
+    <button type="button" class="treat-btn" data-treat="🥬" data-msg="Fresh spinach!">🥬</button>
+    <button type="button" class="treat-btn" data-treat="🌰" data-msg="Crunchy acorn!">🌰</button>
+  </div>
 
   <!-- Floating Cozy Vinyl Mood Toggle -->
   <button class="vinyl-widget" id="vinylToggle" aria-label="Toggle cozy ambient sound">

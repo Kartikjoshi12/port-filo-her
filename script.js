@@ -122,6 +122,45 @@ if (typeof gsap !== "undefined") {
     squirrel.addEventListener("pointerenter", greetSquirrel);
     squirrel.addEventListener("click", greetSquirrel);
   }
+
+  // Feed Gora & Gillu with smooth nibbling animation
+  const goraTag = document.getElementById("goraTag");
+  const gilluTag = document.getElementById("gilluTag");
+
+  document.querySelectorAll(".treat-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const treat = btn.dataset.treat || "🥕";
+      const msg = btn.dataset.msg || "Yum!";
+
+      if (gora && goraTag) {
+        goraTag.textContent = `Hi! My name is Gora. ${treat} ${msg}`;
+        gora.classList.add("is-active");
+        gsap.fromTo(
+          gora.querySelector("svg"),
+          { scaleY: 1, rotate: 0 },
+          { scaleY: 0.88, rotate: -6, duration: 0.16, yoyo: true, repeat: 5, ease: "sine.inOut" }
+        );
+        setTimeout(() => {
+          gora.classList.remove("is-active");
+          goraTag.textContent = "Hi! My name is Gora.";
+        }, 2400);
+      }
+
+      if (squirrel && gilluTag) {
+        gilluTag.textContent = `Hi! My name is Gillu. ${treat} ${msg}`;
+        squirrel.classList.add("is-active");
+        gsap.fromTo(
+          squirrel.querySelector("svg"),
+          { scaleY: 1, rotate: 0 },
+          { scaleY: 0.88, rotate: 6, duration: 0.15, yoyo: true, repeat: 5, ease: "sine.inOut" }
+        );
+        setTimeout(() => {
+          squirrel.classList.remove("is-active");
+          gilluTag.textContent = "Hi! My name is Gillu.";
+        }, 2400);
+      }
+    });
+  });
 }
 const cursor = document.getElementById("customCursor");
 if (cursor && window.matchMedia("(pointer: fine)").matches) {

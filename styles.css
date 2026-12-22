@@ -462,6 +462,38 @@ body {
   bottom: 18px;
 }
 
+/* Mobile-Friendly Treat Tray */
+.treat-tray {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 47;
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(28, 27, 25, 0.08);
+}
+
+.treat-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.treat-btn:active {
+  transform: scale(1.25);
+}
+
 .gora-rabbit:hover .gora-tag,
 .gora-rabbit.is-active .gora-tag,
 .squirrel-buddy:hover .gora-tag,
@@ -648,6 +680,38 @@ body {
 .squirrel-buddy {
   right: 12px;
   bottom: 18px;
+}
+
+/* Mobile-Friendly Treat Tray */
+.treat-tray {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 47;
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(28, 27, 25, 0.08);
+}
+
+.treat-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.treat-btn:active {
+  transform: scale(1.25);
 }
 
 .gora-rabbit:hover .gora-tag,
