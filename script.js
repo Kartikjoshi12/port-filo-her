@@ -54,27 +54,74 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   });
 }
 
-// Hopping Gora Rabbit
+// Smooth Full-Screen Hopping Gora Rabbit & Scurrying Squirrel
 const gora = document.getElementById("goraRabbit");
-if (gora && typeof gsap !== "undefined") {
-  // Gentle continuous hop across the bottom
-  const hopLoop = gsap.timeline({ repeat: -1, yoyo: true });
-  hopLoop
-    .to(gora, { x: 60, y: -14, duration: 0.45, ease: "power1.out" })
-    .to(gora, { x: 110, y: 0, duration: 0.4, ease: "bounce.out" })
-    .to(gora, { x: 110, duration: 1.2 })
-    .to(gora, { x: 50, y: -12, duration: 0.45, ease: "power1.out" })
-    .to(gora, { x: 0, y: 0, duration: 0.4, ease: "bounce.out" })
-    .to(gora, { x: 0, duration: 1.4 });
+const squirrel = document.getElementById("squirrelBuddy");
 
-  // Joyful jump + show "Gora 🐇" on hover or tap
-  const greetGora = () => {
-    gora.classList.add("is-active");
-    gsap.fromTo(gora, { y: 0, scale: 1 }, { y: -22, scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" });
-    setTimeout(() => gora.classList.remove("is-active"), 1800);
-  };
-  gora.addEventListener("pointerenter", greetGora);
-  gora.addEventListener("click", greetGora);
+if (typeof gsap !== "undefined") {
+  const travel = () => Math.max(180, window.innerWidth - 90);
+
+  if (gora) {
+    // Smooth continuous hop across screen (left <-> right)
+    gsap.to(gora, {
+      x: () => travel(),
+      duration: 9,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      onRepeat: () => {
+        const flipped = gora.dataset.dir === "left";
+        gora.dataset.dir = flipped ? "right" : "left";
+        gsap.set(gora.querySelector("svg"), { scaleX: flipped ? 1 : -1 });
+      },
+    });
+    gsap.to(gora, {
+      y: -14,
+      duration: 0.42,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+    });
+
+    const greetGora = () => {
+      gora.classList.add("is-active");
+      gsap.fromTo(gora, { scale: 1 }, { scale: 1.18, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" });
+      setTimeout(() => gora.classList.remove("is-active"), 1800);
+    };
+    gora.addEventListener("pointerenter", greetGora);
+    gora.addEventListener("click", greetGora);
+  }
+
+  if (squirrel) {
+    // Smooth scurry from right -> left and back
+    gsap.to(squirrel, {
+      x: () => -travel(),
+      duration: 7.5,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      onRepeat: () => {
+        const flipped = squirrel.dataset.dir === "right";
+        squirrel.dataset.dir = flipped ? "left" : "right";
+        gsap.set(squirrel.querySelector("svg"), { scaleX: flipped ? 1 : -1 });
+      },
+    });
+    gsap.to(squirrel, {
+      y: -10,
+      duration: 0.34,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+    });
+
+    const greetSquirrel = () => {
+      squirrel.classList.add("is-active");
+      gsap.fromTo(squirrel, { scale: 1 }, { scale: 1.18, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" });
+      setTimeout(() => squirrel.classList.remove("is-active"), 1800);
+    };
+    squirrel.addEventListener("pointerenter", greetSquirrel);
+    squirrel.addEventListener("click", greetSquirrel);
+  }
 }
 const cursor = document.getElementById("customCursor");
 if (cursor && window.matchMedia("(pointer: fine)").matches) {
