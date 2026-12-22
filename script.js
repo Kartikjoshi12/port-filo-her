@@ -1,3 +1,42 @@
+// Global Pet Popup (Gora & Gillu) — defined at top so it never fails
+window.openPetPopup = function (pet) {
+  const modal = document.getElementById("petModal");
+  const avatar = document.getElementById("petAvatar");
+  const title = document.getElementById("petModalTitle");
+  const quoteEl = document.getElementById("petModalQuote");
+  const feedMenu = document.getElementById("petFeedMenu");
+  const feedStatus = document.getElementById("petFeedStatus");
+  if (!modal) return;
+
+  window._activePet = pet;
+  const quotes = {
+    gora: [
+      "Gora loves fresh carrots and afternoon naps in the sun.",
+      "Gora says Ritika has the gentlest hands in the world.",
+      "Fluffy white fur, brown ears, and a very happy wiggle.",
+      "Gora’s favorite thing? Watching Studio Ghibli movies with Dino.",
+      "Hop, hop, hop—just checking in to make sure you smiled today!",
+      "Gora thinks you deserve an extra cup of warmth today."
+    ],
+    gillu: [
+      "Gillu is tiny, speedy, and always looking for crunchy acorns.",
+      "Gillu says hello to Ritu from the treetops!",
+      "Fluffy tail, bright eyes, and endless curiosity.",
+      "Gillu’s favorite snack is a sweet strawberry or sunflower seed.",
+      "Scurrying by to remind you how kind and caring you are!",
+      "Gillu & Gora are officially Ritika’s biggest fans."
+    ]
+  };
+  const list = quotes[pet] || quotes.gora;
+  if (avatar) avatar.textContent = pet === "gora" ? "🐇" : "🐿️";
+  if (title) title.textContent = pet === "gora" ? "Hi, I am Gora, how are you?" : "Hi, I am Gillu, how are you?";
+  if (quoteEl) quoteEl.textContent = list[Math.floor(Math.random() * list.length)];
+  if (feedMenu) feedMenu.hidden = true;
+  if (feedStatus) feedStatus.textContent = "";
+  modal.hidden = false;
+  modal.style.display = "flex";
+};
+
 // Editorial Scroll Choreography (GSAP + ScrollTrigger)
 if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
