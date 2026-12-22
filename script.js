@@ -281,13 +281,42 @@ if (openFeedBtn && petFeedMenu) {
 document.querySelectorAll(".feed-chip").forEach((chip) => {
   chip.addEventListener("click", () => {
     const food = chip.dataset.food || "🥕 Carrot";
-    const name = activePet === "gora" ? "Gora" : "Gillu";
-    petFeedStatus.textContent = `${name} is happily eating ${food}!`;
-    if (typeof gsap !== "undefined" && petAvatar) {
+    const emoji = food.split(" ")[0];
+    const name = window._activePet === "gora" ? "Gora" : "Gillu";
+    const statusEl = document.getElementById("petFeedStatus");
+    const avatarEl = document.getElementById("petAvatar");
+    if (statusEl) statusEl.textContent = `${name} is happily eating ${food}! 💛`;
+
+    if (typeof gsap !== "undefined" && avatarEl) {
+      // Spawn floating treat that flies into the pet's mouth
+      const treatEl = document.createElement("span");
+      treatEl.textContent = emoji;
+      treatEl.style.cssText = "position:absolute;left:50%;top:55%;font-size:1.8rem;pointer-events:none;transform:translate(-50%,0);z-index:5;";
+      avatarEl.parentElement.appendChild(treatEl);
+
+      gsap.to(treatEl, {
+        y: -46,
+        scale: 0.4,
+        opacity: 0,
+        duration: 0.55,
+        ease: "power2.in",
+        onComplete: () => treatEl.remove(),
+      });
+
+      // Expressive munching / chewing animation
       gsap.fromTo(
-        petAvatar,
-        { scaleY: 1, rotate: 0 },
-        { scaleY: 0.82, rotate: activePet === "gora" ? -8 : 8, duration: 0.14, yoyo: true, repeat: 5, ease: "sine.inOut" }
+        avatarEl,
+        { scaleX: 1, scaleY: 1, y: 0, rotate: 0 },
+        {
+          scaleX: 1.14,
+          scaleY: 0.82,
+          y: 4,
+          rotate: window._activePet === "gora" ? -10 : 10,
+          duration: 0.13,
+          yoyo: true,
+          repeat: 7,
+          ease: "sine.inOut",
+        }
       );
     }
   });

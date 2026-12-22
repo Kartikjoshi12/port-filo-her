@@ -566,6 +566,8 @@ body {
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
 /* Floating Cozy Vinyl */
 .vinyl-widget {
   position: fixed;
@@ -849,6 +851,8 @@ body {
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
 /* Floating Cozy Vinyl */
 .vinyl-widget {
     bottom: 16px;
