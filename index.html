@@ -191,7 +191,7 @@
   </footer>
 
   <!-- Hopping Gora Rabbit -->
-  <button class="gora-rabbit" id="goraRabbit" aria-label="Gora the rabbit" title="Tap Gora!">
+  <button class="gora-rabbit" id="goraRabbit" onclick="window.openPetPopup && window.openPetPopup('gora')" aria-label="Gora the rabbit" title="Tap Gora!">
     <span class="gora-tag" id="goraTag">Hi! My name is Gora.</span>
     <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="26" cy="17" rx="5" ry="13" transform="rotate(-12 26 17)" fill="#A66E4E" stroke="#1C1B19" stroke-width="2"/>
@@ -210,7 +210,7 @@
   </button>
 
   <!-- Scurrying Gillu Squirrel -->
-  <button class="squirrel-buddy" id="squirrelBuddy" aria-label="Gillu the squirrel" title="Tap Gillu!">
+  <button class="squirrel-buddy" id="squirrelBuddy" onclick="window.openPetPopup && window.openPetPopup('gillu')" aria-label="Gillu the squirrel" title="Tap Gillu!">
     <span class="gora-tag" id="gilluTag">Hi! My name is Gillu.</span>
     <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Fluffy curved tail -->
@@ -254,7 +254,7 @@
       <h3 id="petModalTitle">Hi! My name is Gora.</h3>
       <p id="petModalQuote"></p>
       <div class="pet-actions">
-        <button type="button" class="btn-magnetic" id="openFeedBtn">Feed 🥕</button>
+        <button type="button" class="btn-magnetic" id="openFeedBtn">Feed</button>
       </div>
       <div class="pet-feed-menu" id="petFeedMenu" hidden>
         <button type="button" class="feed-chip" data-food="🥕 Carrot">🥕 Carrot</button>

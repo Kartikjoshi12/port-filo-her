@@ -194,19 +194,19 @@ const petQuotes = {
 
 let activePet = "gora";
 
-function openPetPopup(pet) {
+window.openPetPopup = function openPetPopup(pet) {
   if (!petModal) return;
   activePet = pet;
   const list = petQuotes[pet];
   const quote = list[Math.floor(Math.random() * list.length)];
   petAvatar.textContent = pet === "gora" ? "🐇" : "🐿️";
-  petModalTitle.textContent = pet === "gora" ? "Hello! My name is Gora." : "Hello! My name is Gillu.";
+  petModalTitle.textContent = pet === "gora" ? "Hi, I am Gora, how are you?" : "Hi, I am Gillu, how are you?";
   petModalQuote.textContent = quote;
   petFeedMenu.hidden = true;
   petFeedStatus.textContent = "";
   petModal.hidden = false;
   petModal.style.display = "flex";
-}
+};
 
 function closePetPopup() {
   if (!petModal) return;
